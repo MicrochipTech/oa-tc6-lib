@@ -38,6 +38,7 @@ Microchip or any third party.
     This file provides the implementation of the OpenAlliance TC6 protocol
 *******************************************************************************/
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
