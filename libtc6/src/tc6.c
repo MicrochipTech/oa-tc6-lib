@@ -329,6 +329,17 @@ void TC6_Reset(TC6_t *g)
         TC6_CB_OnRxEthernetPacket(g, false, 0, NULL, g->gTag);
     }
 
+    /*
+     * Drop the received SPI buffers that wait to be parsed. The MAC-PHY sent them before
+     * this reset, and data stays disabled until the new initialization is done. Parsed
+     * after it, such a buffer raises a second TC6Error_SyncLost, or a start of frame that
+     * makes the first new frame a TC6Error_UnexpectedSv.
+     */
+    while (qspibuf_stage3_process_ready(&g->qSpi)) {
+        qspibuf_stage3_process_done(&g->qSpi);
+    }
+    g->rca = 0u;
+
     /* Set protocol defaults */
     g->txc = 24u;
     g->enableData = false;
