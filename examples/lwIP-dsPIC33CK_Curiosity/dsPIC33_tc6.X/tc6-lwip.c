@@ -45,6 +45,7 @@ Microchip or any third party.
 #include <assert.h>
 #include "lwip/init.h"
 #include "lwip/netif.h"
+#include "lwip/dhcp.h"
 #include "lwip/timers.h"
 #include "netif/etharp.h"
 #include "lwip/opt.h"
@@ -179,7 +180,7 @@ int8_t TC6LwIP_Init(const uint8_t ip[4], bool enablePlca, uint8_t nodeId, uint8_
 
         /* Setup lwIP interface */
 #if (TC6LwIP_DHCP)
-        ip_addr_set_zero(&ip);
+        ip_addr_set_zero(&ipAddr);
         ip_addr_set_zero(&nm);
         ip_addr_set_zero(&gw);
         PRINT("LwIP-Init [MAC=%02X:%02X:%02X:%02X:%02X:%02X, DHCP, ChipRev=%d", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5], TC6Regs_GetChipRevision(lw->tc.tc6));
@@ -201,6 +202,9 @@ int8_t TC6LwIP_Init(const uint8_t ip[4], bool enablePlca, uint8_t nodeId, uint8_
         }
         if (success) {
             netif_set_link_up(&lw->ip.netint);
+#if (TC6LwIP_DHCP && LWIP_DHCP)
+            dhcp_start(&lw->ip.netint);
+#endif
         }
     }
     return (success ? lw->idx : -1);
