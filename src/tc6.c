@@ -1445,12 +1445,13 @@ static void enqueue_rx_spi(TC6_t *g, const uint8_t *buff, uint16_t buf_len)
             signal_rx_error(g, TC6Error_SyncLost);
             success = false;
         }
-        if (success && GET_VAL(FTR_FD, pFooter)) {
-            if (g->eth_started) {
-                TC6_CB_OnRxEthernetPacket(g, false, 0, NULL, g->gTag);
-            }
-            success = false;
-        }
+        /*
+         * No early exit on the frame drop (FD) bit. FD is only valid together with EV.
+         * process_rx() passes FD to on_rx_done(), which drops the frame and clears
+         * eth_started. An early exit here kept eth_started set, so the next start of frame
+         * raised TC6Error_UnexpectedSv and that frame was lost too, and the rest of the
+         * SPI buffer was skipped.
+         */
         if (success) {
             if (!g->exst_locked) {
                 if (0u != GET_VAL(FTR_EXST, pFooter)) {
