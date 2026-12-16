@@ -2,6 +2,13 @@
 
 # OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release Notes
 
+## OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release v3.1.8
+### Bugfixes
+ - Fixed ALIGNOF_VAR build failure with clang under -Werror when TC6_SPI_BUF_ALIGNMENT is defined.
+ - Fixed stale received SPI buffers raising SyncLost or UnexpectedSv after TC6_Reset.
+ - Fixed RX frame state not being closed on a frame drop (FD) footer, which raised UnexpectedSv and UnexpectedDvEv.
+ - Fixed DHCP in the lwIP examples: wrong address zeroed and dhcp_start() never called.
+
 ## OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release v3.1.7
 ### New Features
  - Added Support for PTP hardware timestamping
