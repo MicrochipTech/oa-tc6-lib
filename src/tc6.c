@@ -38,6 +38,7 @@ Microchip or any third party.
     This file provides the implementation of the OpenAlliance TC6 protocol
 *******************************************************************************/
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
@@ -191,7 +192,9 @@ static struct TC6_t m_tc6[TC6_MAX_INSTANCES];
 
 #ifdef TC6_SPI_BUF_ALIGNMENT
     #if defined(__GNUC__) || defined(__clang__)
-        #define ALIGNOF_VAR(var) _Alignof(var)
+        /* __alignof__ takes an expression. _Alignof takes a type name only, and clang rejects
+           it on an expression with -Wgnu-alignof-expression under -Werror. */
+        #define ALIGNOF_VAR(var) __alignof__(var)
     #elif defined(__ICCARM__) || defined(__IAR_SYSTEMS_ICC__)
         #define ALIGNOF_VAR(var) __alignof__(var)
     #else
