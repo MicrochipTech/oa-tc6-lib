@@ -2,6 +2,10 @@
 
 # OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release Notes
 
+## OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release v3.1.8-sync
+### Bugfixes
+ - Version aligned with the v3.1.8 release of the asynchronous variant. No functional change.
+
 ## OPEN Alliance TC6 Protocol Driver for LAN8650/1 Release v3.1.6-sync
 ### Bugfixes
  - Updated initial value for LAN865x Rev.B1.
